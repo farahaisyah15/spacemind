@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SpaceMind — Your Mind, Organised.</title>
+  <meta name="description" content="SpaceMind — Your Mind, Organised. Notes, ideas, projects, bookmarks and learning in one calm place.">
+  <meta name="theme-color" content="#7566B5">
+  <meta name="application-name" content="SpaceMind">
+
+  <!-- Home Screen (iOS) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SpaceMind">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/favicon-64.png">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://qpmykpoosopjtycpobis.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Font loads without blocking the page (system font is used until it arrives) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Supabase JS SDK v2 (UMD build): downloads in parallel with the app code -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <!-- Boot / loading screen -->
+  <div id="boot" class="boot hidden">
+    <img src="assets/icons/logo-symbol.png" alt="" class="boot-logo">
+    <div class="boot-name">SpaceMind</div>
+    <div class="boot-tag">Your Mind, Organised.</div>
+    <div class="spinner" aria-label="Loading"></div>
+    <div id="boot-msg" class="boot-msg"></div>
+  </div>
+
+  <!-- Auth screen -->
+  <div id="auth" class="auth hidden"></div>
+
+  <!-- Main app shell -->
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation"></aside>
+    <div id="scrim" class="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"></button>
+        <div class="search-wrap">
+          <span class="search-ico" id="search-ico"></span>
+          <input id="global-search" type="search" placeholder="Search everything…  ( / )" autocomplete="off" aria-label="Search">
+        </div>
+        <div id="sync-status" class="sync-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary capture-top" id="capture-top"></button>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+    <nav id="tabbar" class="tabbar" aria-label="Quick navigation"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
