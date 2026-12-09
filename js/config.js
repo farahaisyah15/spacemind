@@ -5,7 +5,7 @@
 export const SUPABASE_URL = 'https://qpmykpoosopjtycpobis.supabase.co';
 
 // Paste your existing Supabase publishable key here (Project Settings → API).
-export const SUPABASE_PUBLISHABLE_KEY = 'PASTE_YOUR_PUBLISHABLE_KEY_HERE';
+export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fbgHq0TrhiCYCGdVrMvP_w_5IybxHyR';
 
 export const TABLE = 'spacemind_state';
 
