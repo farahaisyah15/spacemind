@@ -15,6 +15,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
+  <script>
+    // Apply the remembered theme before the page paints (avoids a light flash in dark mode)
+    try {
+      var l = JSON.parse(localStorage.getItem('spacemind-look') || '{}'), r = document.documentElement;
+      var d = l.theme === 'dark' || ((!l.theme || l.theme === 'auto') && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      r.dataset.theme = d ? 'dark' : 'light';
+      if (l.a) { r.style.setProperty('--accent', l.a); r.style.setProperty('--accent-2', l.b || l.a); }
+    } catch (e) {}
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/favicon-64.png">
 

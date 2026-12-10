@@ -5,6 +5,7 @@ import { pageHead } from './components.js';
 import { CAPTURE_TARGETS } from '../capture.js';
 import { syncState, save, refreshFromCloud } from '../sync.js';
 import { changePasswordDialog } from '../auth.js';
+import { THEMES, ACCENTS } from '../theme.js';
 
 const opts = (map, cur) => Object.entries(map).map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(v)}</option>`).join('');
 
@@ -63,6 +64,14 @@ export function settingsView(user) {
         </section>
 
         <section class="panel">
+          <h2>Appearance</h2>
+          <div class="set-row"><div><b>Theme</b><p class="muted sm">Light, dark, or follow your device.</p></div>
+            <div class="seg" role="group" aria-label="Theme">${Object.entries(THEMES).map(([k, v]) => `<button class="seg-btn ${(s.theme || 'auto') === k ? 'on' : ''}" data-theme-set="${k}" aria-pressed="${(s.theme || 'auto') === k}">${v}</button>`).join('')}</div></div>
+          <div class="set-row"><div><b>Accent colour</b><p class="muted sm">Buttons, highlights and progress bars.</p></div>
+            <div class="swatches">${Object.entries(ACCENTS).map(([k, v]) => `<button class="swatch ${(s.accent || 'purple') === k ? 'on' : ''}" style="--c:${v.a}" data-accent-set="${k}" aria-label="${v.label}" title="${v.label}"></button>`).join('')}</div></div>
+        </section>
+
+        <section class="panel">
           <h2>Cloud sync</h2>
           <div class="set-row"><div><b>Status</b><p class="muted sm" data-sync-line>${esc(syncLine(sy))}</p></div><button class="btn btn-ghost" data-sync>${icon('cloud')}Sync now</button></div>
           <p class="muted sm">Changes save automatically to your account and appear on your other devices when you open SpaceMind there.</p>
@@ -98,6 +107,8 @@ export function settingsView(user) {
     },
     after(root) {
       root.querySelectorAll('[data-set]').forEach((sel) => (sel.onchange = () => { updateSettings({ [sel.dataset.set]: sel.value }); toast('Preference saved', { ms: 1400 }); }));
+      root.querySelectorAll('[data-theme-set]').forEach((b) => (b.onclick = () => updateSettings({ theme: b.dataset.themeSet })));
+      root.querySelectorAll('[data-accent-set]').forEach((b) => (b.onclick = () => updateSettings({ accent: b.dataset.accentSet })));
       root.querySelector('[data-export]').onclick = exportBackup;
       root.querySelector('[data-import]').onchange = (e) => { const f = e.target.files[0]; if (f) importFlow(f); e.target.value = ''; };
       root.querySelector('[data-pw]').onclick = () => changePasswordDialog();

@@ -14,6 +14,7 @@ import { collectionsView, collectionDetail, tagDetail } from './views/organise.j
 import { searchView } from './views/search.js';
 import { settingsView, syncLine } from './views/settings.js';
 import { itemView, newItemView, flushItemEditor } from './views/item.js';
+import { applyLook } from './theme.js';
 
 const $ = (s) => document.querySelector(s);
 let currentUser = null;
@@ -271,6 +272,9 @@ function boot() {
     }, 0);
   });
 }
+
+// Apply the saved theme/accent whenever settings load or change (default settings leave the remembered look alone)
+subscribe(() => { const st = getData().settings; if (st.updatedAt && st.updatedAt > '1971') applyLook(st); });
 
 // Expose for debugging in the console
 window.SpaceMind = { getData, supabase, openEditor, getCollection };
