@@ -67,10 +67,20 @@ js/supabase-client.js Supabase JS SDK v2 client (session persistence)
 js/auth.js            sign in / sign up / reset / change password
 js/sync.js            load, debounced save, merge, status, retry
 js/store.js           data model, mutations, search, merge logic
-js/editor.js          create/edit any item
+js/editor.js          opens an item (full page) or starts a new one
+js/richtext.js        rich-text cleaning and conversion
+js/export.js          PDF / Word / Markdown / text export
 js/capture.js         Quick Capture
 js/app.js             boot, routing, sidebar / tab bar, shortcuts
+js/views/item.js      full-page rich-text editor
 js/views/*.js         Dashboard, lists, collections & tags, search, settings
 ```
+
+## Writing and exporting
+
+- Click any item to open it on its own page. It saves automatically as you type.
+- The toolbar gives bold, italic, underline, strikethrough, headings, quotes, bullet lists, numbered lists, tick-box checklists, links and dividers. Shortcuts: type `- ` for a bullet list, `1. ` for a numbered list, `[] ` for a checklist, `# ` for a heading.
+- **Export** (top right of an item): PDF (opens the print dialog, choose Save as PDF), Word (.doc), Markdown (.md) or plain text (.txt).
+- Notes written before this version are kept exactly as they were and turn into rich text only when you edit them.
 
 Keyboard: `/` or `Ctrl/⌘+K` to search, `N` for Quick Capture, `Ctrl/⌘+Enter` to save in the editor.

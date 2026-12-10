@@ -13,6 +13,7 @@ import { typeView, inboxView, favouritesView, archiveView } from './views/lists.
 import { collectionsView, collectionDetail, tagDetail } from './views/organise.js';
 import { searchView } from './views/search.js';
 import { settingsView, syncLine } from './views/settings.js';
+import { itemView, newItemView, flushItemEditor } from './views/item.js';
 
 const $ = (s) => document.querySelector(s);
 let currentUser = null;
@@ -54,6 +55,8 @@ const VIEW_ROUTES = {
   archive: () => archiveView,
   search: (_, q) => searchView(q),
   settings: () => settingsView(() => currentUser),
+  item: (arg) => itemView(arg),
+  new: (arg) => newItemView(arg),
 };
 
 function parseRoute() {
@@ -66,6 +69,7 @@ function parseRoute() {
 
 let lastRouteKey = '';
 function render() {
+  flushItemEditor(); // save any text still waiting to be saved on an open item page
   if (!currentUser || !syncState().ready) return;
   let { name, arg, q } = parseRoute();
   if (!VIEW_ROUTES[name]) { name = getData().settings.startView || 'dashboard'; if (!VIEW_ROUTES[name]) name = 'dashboard'; }
@@ -89,6 +93,9 @@ function scheduleRender() {
   pendingRender = true;
   requestAnimationFrame(() => {
     pendingRender = false;
+    // never rebuild the item editor while it is open (it saves itself and would lose the cursor)
+    const rn = parseRoute().name;
+    if (rn === 'item' || rn === 'new') { renderNav(rn, parseRoute().arg); return; }
     // don't wipe something the user is typing in the page (e.g. dashboard capture box)
     const a = document.activeElement;
     if (a && $('#view').contains(a) && a.matches('textarea, input[type=text], input:not([type])') && a.value) {
@@ -193,7 +200,7 @@ function bindShell() {
     if (e.key === 'Escape') closeDrawer();
   });
 
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => { window.__navCount = (window.__navCount || 0) + 1; render(); });
   window.addEventListener('spacemind:rerender', render);
   window.addEventListener('spacemind:signout', handleSignOut);
   subscribe(() => scheduleRender());

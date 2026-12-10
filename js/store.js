@@ -1,6 +1,7 @@
 // In-memory application state + all data mutations.
 // The sync module listens for changes and pushes them to Supabase.
 import { uid, now } from './utils.js';
+import { sanitizeHtml } from './richtext.js';
 
 export const TYPES = {
   note:     { label: 'Note',     plural: 'All Notes',          icon: 'note',     route: 'notes' },
@@ -43,6 +44,7 @@ function normItem(raw) {
     type,
     title: str(raw.title),
     content: str(raw.content),
+    body: sanitizeHtml(str(raw.body)), // rich-text version of content ('' for older plain-text items)
     url: str(raw.url),
     tags: Array.isArray(raw.tags) ? [...new Set(raw.tags.map((x) => str(x).toLowerCase().trim()).filter(Boolean))] : [],
     collectionId: raw.collectionId ? str(raw.collectionId) : null,
